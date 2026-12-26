@@ -1,0 +1,13 @@
+spring:
+  data:
+    mongodb:
+      uri: ${ENGAGE_MONGODB_URI:mongodb://localhost:27017/engage}
+
+engage:
+  security:
+    jwt-secret: ${ENGAGE_JWT_SECRET:local-dev-only-jwt-secret-change-me}
+
+logging:
+  level:
+    com.engage: INFO
+    org.springframework.security: INFO

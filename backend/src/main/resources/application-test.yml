@@ -1,0 +1,17 @@
+spring:
+  data:
+    mongodb:
+      uri: ${ENGAGE_MONGODB_URI:mongodb://localhost:27017/engage_test}
+
+engage:
+  security:
+    jwt-secret: test-only-jwt-secret-value-32chars-min
+    access-token-minutes: 15
+    refresh-token-days: 1
+    invitation-hours: 72
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+
+logging:
+  level:
+    com.engage: WARN

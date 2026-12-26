@@ -1,0 +1,42 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: engage-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - engage-mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  backend:
+    build:
+      context: ./backend
+    container_name: engage-backend
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      ENGAGE_MONGODB_URI: mongodb://mongodb:27017/engage
+      ENGAGE_JWT_SECRET: ${ENGAGE_JWT_SECRET}
+      ENGAGE_CORS_ORIGINS: ${ENGAGE_CORS_ORIGINS:-http://localhost:5173}
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: engage-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080
+
+volumes:
+  engage-mongo:

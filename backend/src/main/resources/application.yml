@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: engage-backend
+  profiles:
+    default: dev
+  data:
+    mongodb:
+      uri: ${ENGAGE_MONGODB_URI:mongodb://localhost:27017/engage}
+      auto-index-creation: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: ${ENGAGE_SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+engage:
+  security:
+    jwt-secret: ${ENGAGE_JWT_SECRET:}
+    access-token-minutes: ${ENGAGE_ACCESS_TOKEN_MINUTES:15}
+    refresh-token-days: ${ENGAGE_REFRESH_TOKEN_DAYS:14}
+    invitation-hours: ${ENGAGE_INVITATION_HOURS:72}
+  cors:
+    allowed-origins: ${ENGAGE_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  public:
+    api-base-url: ${ENGAGE_PUBLIC_API_URL:http://localhost:8080}
+    app-base-url: ${ENGAGE_PUBLIC_APP_URL:http://localhost:5173}
+
+springdoc:
+  api-docs:
+    path: /api/v1/docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{tenantId:-},%X{userId:-}]"

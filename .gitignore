@@ -1,0 +1,32 @@
+# Build
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+sdks/ios/.build/
+
+# Local GitHub clones managed from this workspace
+github/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Env and secrets
+.env
+.env.local
+*.pem
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Test
+backend/.mvn/wrapper/maven-wrapper.jar

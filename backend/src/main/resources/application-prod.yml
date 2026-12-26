@@ -1,0 +1,20 @@
+spring:
+  data:
+    mongodb:
+      uri: ${ENGAGE_MONGODB_URI}
+
+engage:
+  security:
+    jwt-secret: ${ENGAGE_JWT_SECRET}
+  cors:
+    allowed-origins: ${ENGAGE_CORS_ORIGINS}
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.engage: INFO
